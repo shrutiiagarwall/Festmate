@@ -1,16 +1,104 @@
-# React + Vite
+# 🎉 FestMate — Event Planning Marketplace
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+FestMate is a full-stack event planning platform where users can browse vendors, manage bookings, save wishlists, and leave reviews — all in one place.
 
-Currently, two official plugins are available:
+🌐 **Live Site:** [festmate.vercel.app](https://festmate.vercel.app)
+&nbsp;&nbsp; \
+⚙️ **API Health:** [festmate-backend.onrender.com/api/health](https://festmate-backend.onrender.com/api/health)
+&nbsp;&nbsp; \
+💻 **GitHub:** [github.com/shrutiiagarwall/Festmate](https://github.com/shrutiiagarwall/Festmate)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🔐 JWT-based user authentication (register / login)
+- 🛍️ Browse 68+ vendors across 16 event categories
+- 🛒 Add to cart and manage bookings
+- ❤️ Wishlist to save favourite vendors
+- ⭐ Leave reviews on vendors
+- 📱 Responsive UI built with React
 
-## Expanding the ESLint configuration
+## 🗂️ Vendor Categories
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Invitation Cards · Tent Vendors · Event Decorators · Caterers · Photographers & Videographers · Security Guards · Sweet Vendors · Flower Vendors · Singers & Bands · Attire Renting · Attire Buying · Event Locations · Makeup Artists · Priest & Rituals · Gold Jewellery · Artificial Jewellery
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, Vite, React Router |
+| Backend | Node.js, Express.js |
+| Database | MongoDB Atlas, Mongoose |
+| Auth | JWT (JSON Web Tokens) |
+| Deployment | Vercel (frontend), Render (backend) |
+
+---
+
+## 🚀 Running Locally
+
+### Prerequisites
+- Node.js v18+
+- MongoDB Atlas account (or local MongoDB)
+
+### 1. Clone the repo
+```bash
+git clone https://github.com/shrutiiagarwall/Festmate.git
+cd Festmate
+```
+
+### 2. Setup Backend
+```bash
+cd backend
+cp .env.example .env
+# Fill in your MONGO_URI and JWT_SECRET in .env
+npm install
+npm start
+```
+
+### 3. Setup Frontend
+```bash
+cd ..
+cp .env.example .env
+# Set VITE_API_URL=http://localhost:5000/api in .env
+npm install
+npm run dev
+```
+
+### 4. Seed the Database (optional)
+```bash
+cd backend
+npm run seed
+# Seeds 68 vendors across 16 categories
+```
+
+---
+
+## 📁 Project Structure
+
+```
+Festmate/
+├── src/                  # React frontend
+│   ├── api/              # Axios config
+│   ├── components/       # Reusable UI components
+│   └── pages/            # Route-level pages
+├── backend/
+│   ├── config/           # Database connection
+│   ├── models/           # Mongoose schemas
+│   ├── routes/           # Express API routes
+│   ├── middleware/        # Auth middleware
+│   └── seeds/            # Vendor seed data
+├── vercel.json           # Vercel SPA routing config
+└── .env.example          # Frontend env template
+```
+
+---
+
+## 👩‍💻 Author
+
+**Shruti Agarwal**
+[github.com/shrutiiagarwall](https://github.com/shrutiiagarwall)
+
+> ⚠️ **Note:** Backend is hosted on Render's free tier — first request may take ~30 seconds to wake up after inactivity.
